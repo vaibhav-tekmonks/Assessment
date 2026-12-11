@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tekmonks | Backend, Networking & KVM Assessment</title>
+<title>Tekmonks | Software Developer Assessment</title>
 <style>
 :root{--navy:#10213b;--blue:#1769aa;--cyan:#27b3c6;--ink:#182638;--muted:#607086;--bg:#f3f6fb;--line:#dce4ef;--danger:#b42318;--green:#13795b}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:linear-gradient(120deg,#0d1d35,#163f6c);color:#fff;padding:18px max(20px,calc((100% - 1050px)/2));display:flex;align-items:center;gap:14px}
 .logo{width:48px;height:48px;border:1px solid #ffffff70;border-radius:12px;display:grid;place-items:center;font-weight:800;letter-spacing:-1px;background:#ffffff12;font-size:14px;flex-shrink:0}
-.logo-image{width:150px;height:48px;object-fit:contain;object-position:left center;flex-shrink:0;background:#fff;border-radius:8px;padding:5px}\n.brand{font-size:21px;font-weight:750;letter-spacing:.2px}.subbrand{font-size:12px;color:#d8e6f7;margin-top:3px}
+.logo-image{width:150px;height:48px;object-fit:contain;object-position:left center;flex-shrink:0;background:#fff;border-radius:8px;padding:5px}
+.brand{font-size:21px;font-weight:750;letter-spacing:.2px}.subbrand{font-size:12px;color:#d8e6f7;margin-top:3px}
 .wrap{max-width:1000px;margin:28px auto;padding:0 16px 48px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px #193b6010}
 h1{font-size:clamp(25px,4vw,36px);margin:0 0 12px;color:var(--navy)}h2{font-size:20px;margin:0 0 14px}.lead{color:var(--muted);line-height:1.6;margin:0 0 20px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.pill{background:#edf5ff;color:#164c80;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:650}
@@ -25,7 +26,7 @@ button{border:0;border-radius:11px;padding:13px 18px;background:var(--blue);colo
 <body>
 <header>
   <img class="logo-image" src="tekmonks-logo.png" alt="Tekmonks logo">
-  <div><div class="brand">Tekmonks</div><div class="subbrand">Technical Assessment • Backend Engineering, TCP/IP & KVM</div></div>
+  <div><div class="brand">Tekmonks</div><div class="subbrand">Technical Assessment • Fundamentals & Programming</div></div>
 </header>
 <main class="wrap">
 <section id="intro" class="panel">
@@ -45,11 +46,11 @@ button{border:0;border-radius:11px;padding:13px 18px;background:var(--blue);colo
 <section id="test" class="panel hidden">
   <div class="topline"><div><h2 id="sectionTitle">Technical Assessment</h2><div id="candidateLabel" class="small"></div></div><div class="timer" id="timer">30:00</div></div>
   <div class="progress"><div class="bar" id="progressBar"></div></div>
-  <div class="small">Answer all questions. Unanswered questions receive zero points. Switching tabs or hiding this page submits the assessment automatically.</div>
+  <div class="small">Multiple-choice questions are optional. Unanswered questions receive zero points. Switching tabs or hiding this page submits the assessment automatically.</div>
   <form id="assessmentForm"><div id="technicalStep"><div id="questions"></div>
-    <div class="field"><label for="scenario1">Scenario 1 — Backend debugging (written answer)</label><div class="small">An API endpoint has become slow after a new release. Describe the first checks you would perform, in order, and how you would identify the bottleneck.</div><textarea id="scenario1" maxlength="2500" placeholder="Write your approach..."></textarea></div>
-    <div class="field"><label for="scenario2">Scenario 2 — TCP/IP troubleshooting (written answer)</label><div class="small">A service is reachable from localhost but clients on another machine cannot connect. Explain how you would troubleshoot this using Linux commands and networking concepts.</div><textarea id="scenario2" maxlength="2500" placeholder="Write your approach..."></textarea></div>
-    <div class="field"><label for="scenario3">Scenario 3 — KVM/QEMU (written answer)</label><div class="small">A KVM virtual machine starts but has no network connectivity. List the likely areas you would inspect and how you would verify each one.</div><textarea id="scenario3" maxlength="2500" placeholder="Write your approach..."></textarea></div>
+    <div class="field"><label for="scenario1">Scenario 1: Debugging (written answer)</label><div class="small">A login form shows “Invalid password” even though the password is correct. What would you check, in order?</div><textarea id="scenario1" maxlength="2500" placeholder="Write your approach..."></textarea></div>
+    <div class="field"><label for="scenario2">Scenario 2: Web basics (written answer)</label><div class="small">What happens after you type a website address into a browser and press Enter?</div><textarea id="scenario2" maxlength="2500" placeholder="Write your approach..."></textarea></div>
+    <div class="field"><label for="scenario3">Scenario 3: Database design (written answer)</label><div class="small">Which tables and columns would you create for students enrolling in courses?</div><textarea id="scenario3" maxlength="2500" placeholder="Write your approach..."></textarea></div>
     <div class="actions"><span class="small" id="answeredCount">0 answered</span><button type="button" id="nextBtn">Start Programming Assessment →</button></div></div>
 <div id="programmingStep" class="hidden"><div id="programmingQuestions"></div>
 <div class="field q"><label for="pseudo1">Problem 1: First non-repeating character *</label><div class="small problem">Given the string "programming", find the first character that appears exactly once. Expected output: p
@@ -62,37 +63,37 @@ button{border:0;border-radius:11px;padding:13px 18px;background:var(--blue);colo
 2. Write pseudocode.
 3. Explain the time complexity.
 4. What happens if the intervals are already sorted?</div><textarea id="pseudo2" rows="12" maxlength="4000" spellcheck="false" placeholder="Pseudocode or plain language..."></textarea></div>
-<div class="actions"><span class="small" id="programmingCount"></span><button type="button" class="danger" id="submitBtn">Submit Assessment</button></div></div>
+<div class="actions"><button type="button" class="secondary" id="backBtn">Back to Technical</button><span class="small" id="programmingCount"></span><button type="button" class="danger" id="submitBtn">Submit Assessment</button></div></div>
 <div id="formError" class="error" role="alert"></div>
   </form>
 </section>
 <section id="done" class="panel hidden result">
   <div class="big" id="doneTitle">Assessment submitted</div>
   <p id="doneMessage" class="lead">Your answers have been recorded.</p>
-  <p class="small">Thank you for completing the Tekmonks technical assessment. The recruitment team will review your results.</p>
+  <p class="small">Thank you for completing the Tekmonks assessment. The recruitment team will review your results.</p>
 </section>
 </main>
 <footer>Tekmonks • Recruitment Assessment • Please do not share assessment questions.</footer>
 <script>
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLooCXnUV9VZRbMCgnckS-Hi_0QjzGcgEbiDc2x8_yWMoTGDv2lKlJ6M6glnibgqyQ/exec";
-const DURATION_MINUTES = 30; // overall limit for both sections
+const DURATION_MINUTES = 30// overall limit for both sections
 const DURATION_SECONDS = DURATION_MINUTES * 60;
-const questions = [
-{topic:"Backend",q:"An HTTP API returns 500 errors only under concurrent load. What is the most useful first step?",o:["Increase the client timeout immediately","Correlate application logs, traces and resource metrics during load","Disable authentication","Restart the server after every error"],a:1},
-{topic:"Backend",q:"In Node.js, what is a common consequence of doing expensive synchronous CPU work inside a request handler?",o:["The event loop can be blocked, delaying other requests","The database automatically retries all requests","TCP changes to UDP","The handler becomes parallel automatically"],a:0},
-{topic:"Backend",q:"Which HTTP method is generally expected to be idempotent when implemented correctly?",o:["POST","PATCH in every possible design","PUT","CONNECT"],a:2},
-{topic:"Backend",q:"A database-backed endpoint is slow and query count grows with the number of returned records. Which issue is likely?",o:["N+1 query pattern","DNS TTL is too high","MTU is too large","KVM clock drift"],a:0},
-{topic:"Backend",q:"Why should an API validate input on the server even when the frontend validates it?",o:["Frontend validation is always encrypted","Clients can bypass or alter frontend checks","It makes every query faster","It replaces authentication"],a:1},
-{topic:"TCP/IP",q:"A TCP connection attempt receives SYN, then RST from the destination. What is the most likely interpretation?",o:["The destination actively refused the connection, often because no listener exists","The TCP handshake completed successfully","The DNS record is definitely missing","The packet was definitely fragmented"],a:0},
-{topic:"TCP/IP",q:"Which command is most directly useful for checking which process is listening on TCP port 8080 on Linux?",o:["free -m","ss -lntp","df -h","uname -r"],a:1},
-{topic:"TCP/IP",q:"What does the TCP three-way handshake establish?",o:["A shared encryption key in all cases","Initial sequence-number synchronisation and connection establishment","A DNS zone transfer","A route between every router on the Internet"],a:1},
-{topic:"TCP/IP",q:"A host can ping its gateway but cannot reach a remote IP. Which check is most relevant next?",o:["Check route table, firewall rules and upstream reachability","Change the hostname only","Clear shell history","Increase disk space"],a:0},
-{topic:"TCP/IP",q:"What is the primary purpose of a subnet mask or CIDR prefix?",o:["To define the network portion of an IP address","To encrypt TCP payloads","To select a process ID","To configure virtual CPU count"],a:0},
-{topic:"KVM",q:"What role does KVM provide in a Linux virtualisation stack?",o:["A web application framework","Kernel-based virtualisation capabilities using hardware acceleration","A DNS resolver","A relational database"],a:1},
-{topic:"KVM",q:"In a common KVM stack, what is QEMU primarily responsible for?",o:["Emulating/providing virtual machine devices and running the VM process","Assigning public IP addresses from the ISP","Replacing the Linux kernel","Compiling JavaScript"],a:0},
-{topic:"KVM",q:"A VM using a Linux bridge cannot reach the LAN. Which configuration should you inspect first?",o:["Bridge membership, tap/vnet interface attachment and host firewall","The guest's desktop wallpaper","The Git branch name","The host's shell prompt"],a:0},
-{topic:"KVM",q:"Which Linux interface or device is commonly used to expose KVM acceleration to QEMU?",o:["/dev/kvm","/dev/random only","/etc/hosts","/proc/cpuinfo as a socket"],a:0},
-{topic:"KVM",q:"A VM has high CPU steal/ready-like symptoms and poor performance. Which investigation is most useful?",o:["Inspect host CPU contention, vCPU allocation and VM/host metrics","Disable all logs permanently","Change the guest username","Only increase the guest screen resolution"],a:0}
+const questions = [ // options are shuffled on screen
+{"topic": "OOP", "q": "What does encapsulation mean?", "o": ["Bundling data with methods and restricting direct access", "Creating many copies of a class", "Running methods in parallel", "Converting code to machine language"], "a": 0},
+{"topic": "OOP", "q": "A Dog class reuses behaviour from an Animal class. What is this called?", "o": ["Inheritance", "Compilation", "Recursion", "Serialization"], "a": 0},
+{"topic": "OOP", "q": "What is the difference between a class and an object?", "o": ["A class is a blueprint; an object is an instance of it", "An object is a blueprint; a class is an instance of it", "They are always identical", "A class can only hold numbers"], "a": 0},
+{"topic": "SQL", "q": "Which clause filters rows before grouping?", "o": ["WHERE", "ORDER BY", "HAVING", "SELECT"], "a": 0},
+{"topic": "SQL", "q": "What does a primary key do?", "o": ["Uniquely identifies each row", "Encrypts the table", "Sorts every query result", "Allows duplicate IDs"], "a": 0},
+{"topic": "SQL", "q": "Which JOIN keeps every row from the left table?", "o": ["LEFT JOIN", "INNER JOIN", "CROSS JOIN", "RIGHT JOIN"], "a": 0},
+{"topic": "HTTP", "q": "Which status code means the requested resource was not found?", "o": ["404", "200", "301", "500"], "a": 0},
+{"topic": "HTTP", "q": "Which method is normally used to retrieve data without changing it?", "o": ["GET", "POST", "DELETE", "PATCH"], "a": 0},
+{"topic": "Backend", "q": "Why validate input on the server as well as in the browser?", "o": ["Browser checks can be bypassed", "It makes the network faster", "It replaces authentication", "Browsers cannot validate input"], "a": 0},
+{"topic": "Backend", "q": "How should user passwords be stored?", "o": ["As salted hashes using a password-hashing algorithm", "As plain text", "As Base64 text", "In a browser cookie"], "a": 0},
+{"topic": "Networking", "q": "What does DNS mainly do?", "o": ["Translates domain names into IP addresses", "Encrypts web pages", "Assigns CPU time", "Compresses files"], "a": 0},
+{"topic": "Networking", "q": "What does HTTPS add to HTTP?", "o": ["TLS encryption and server authentication", "A faster processor", "Automatic database backups", "Unlimited bandwidth"], "a": 0},
+{"topic": "Git", "q": "What does git commit do?", "o": ["Records staged changes in the local repository", "Uploads changes to the remote server", "Downloads a new repository", "Deletes the branch"], "a": 0},
+{"topic": "Git", "q": "When does a merge conflict commonly occur?", "o": ["Two branches change the same lines differently", "A repository has two files", "A commit has a message", "A branch is newly created"], "a": 0},
+{"topic": "Linux", "q": "Which command lists the files in a directory?", "o": ["ls", "cd", "pwd", "mkdir"], "a": 0}
 ];
 const programmingQuestions = [
 {topic:"Logical thinking",q:"An array contains numbers from 1 to 10, but one number is missing:\n[1, 2, 3, 4, 6, 7, 8, 9, 10]\nWhat is the most efficient way to find it?",o:["Sort the array and compare every element.", "Calculate the expected sum from 1 to 10 and subtract the actual sum.", "Compare every number with every other number.", "Search for each number using a separate loop."],a:1},
@@ -111,11 +112,20 @@ const programmingQuestions = [
 {topic:"Real-world decisions",q:"You must process a 10 GB file of records with limited memory. Which approach is generally better?",o:["Load the entire file into memory.", "Process the file in smaller chunks or streams.", "Duplicate the file in memory before processing.", "Increase the number of loops."],a:1},
 {topic:"Problem solving",q:"Task C depends on A. Task B depends on A. Task D depends on both B and C. Which task must be completed first?",o:["Task D", "Task B", "Task A", "Task C"],a:2}
 ];
+const NEGATIVE_MARK = 0; // deducted per wrong MCQ; skipped are never penalised
+const round2=n=>Math.round(n*100)/100;
+let skipConfirmed=false;
+function optionOrder(o){
+ const order=o.map((_,i)=>i);
+ if(o.includes("All of the above."))return order;
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+ return order;
+}
 let started=false, submitted=false, endAt=0, tickHandle=null, blurCount=0, submitReason="";
 const $=id=>document.getElementById(id);
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderList(id,list,prefix){
-  $(id).innerHTML=list.map((q,i)=>`<div class="q"><div class="qnum">Question ${i+1} • ${q.topic}</div><div class="qtitle">${escapeHtml(q.q)}</div>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="${prefix}${i}" value="${j}"><span>${escapeHtml(o)}</span></label>`).join("")}</div>`).join("");
+  $(id).innerHTML=list.map((q,i)=>`<div class="q"><div class="qnum">Question ${i+1} • ${q.topic}</div><div class="qtitle">${escapeHtml(q.q)}</div>${optionOrder(q.o).map(j=>`<label class="opt"><input type="radio" name="${prefix}${i}" value="${j}"><span>${escapeHtml(q.o[j])}</span></label>`).join("")}</div>`).join("");
 }
 function renderQuestions(){
   renderList("questions",questions,"q");renderList("programmingQuestions",programmingQuestions,"p");
@@ -130,26 +140,25 @@ function updateProgress(){
  $("answeredCount").textContent=`${tech} of ${questions.length} multiple-choice questions answered`;
  $("programmingCount").textContent=`${prog} of ${programmingQuestions.length} multiple-choice and ${written} of 2 pseudocode answered`;
  $("progressBar").style.width=`${(onProgramming()?(prog+written)/(programmingQuestions.length+2):tech/questions.length)*100}%`;
- $("formError").textContent="";
-}
-// Inline messages, not alert(): a dialog can fire window blur and auto-submit.
-function requireAll(list,prefix){
- const i=list.findIndex((_,i)=>!document.querySelector(`input[name="${prefix}${i}"]:checked`));
- if(i<0)return true;
- $("formError").textContent=`Please answer question ${i+1} before continuing.`;
- document.querySelector(`input[name="${prefix}${i}"]`).closest(".q").scrollIntoView({block:"center"});
- return false;
+ $("formError").textContent="";skipConfirmed=false;
 }
 function startProgramming(){
- if(submitted||!requireAll(questions,"q"))return;
+ if(submitted)return;
  $("technicalStep").classList.add("hidden");$("programmingStep").classList.remove("hidden");
  $("sectionTitle").textContent="Programming Assessment";
  updateProgress();window.scrollTo(0,0);
 }
+function backToTechnical(){
+ $("programmingStep").classList.add("hidden");$("technicalStep").classList.remove("hidden");
+ $("sectionTitle").textContent="Technical Assessment";
+ updateProgress();window.scrollTo(0,0);
+}
 function finalSubmit(){
- if(!onProgramming()||!requireAll(questions,"q")||!requireAll(programmingQuestions,"p"))return;
+ if(!onProgramming())return;
  const empty=["pseudo1","pseudo2"].find(id=>!$(id).value.trim());
  if(empty){$("formError").textContent="Both pseudocode problems need an answer.";$(empty).focus();return;}
+ const skipped=questions.length+programmingQuestions.length-countChecked(questions,"q")-countChecked(programmingQuestions,"p");
+ if(skipped&&!skipConfirmed){skipConfirmed=true;$("formError").textContent=`You skipped ${skipped} multiple-choice questions. Select Submit Assessment again to confirm.`;return;}
  submitAssessment("Candidate submitted");
 }
 function start(){
@@ -169,7 +178,8 @@ function updateTimer(){
 }
 function gradeList(list,prefix){
  const mcq=list.map((q,i)=>{const el=document.querySelector(`input[name="${prefix}${i}"]:checked`);return {question:q.q,topic:q.topic,answer:el?Number(el.value):-1,selected:el?q.o[Number(el.value)]:"",correctIndex:q.a,correct:!!el&&Number(el.value)===q.a};});
- return {mcq,score:mcq.filter(x=>x.correct).length,unanswered:mcq.filter(x=>x.answer<0).length,maxScore:list.length};
+ const right=mcq.filter(x=>x.correct).length, unanswered=mcq.filter(x=>x.answer<0).length, incorrect=list.length-right-unanswered;
+ return {mcq,score:round2(right-incorrect*NEGATIVE_MARK),unanswered,incorrect,maxScore:list.length};
 }
 function getAnswers(){
  const v=id=>$(id).value.trim();
@@ -179,10 +189,10 @@ async function submitAssessment(reason){
  if(submitted)return;submitted=true;submitReason=reason||"Candidate submitted";
  if(tickHandle)clearInterval(tickHandle);
  const result=getAnswers();
- const payload={candidateName:$("candidateName").value.trim(),candidateEmail:$("candidateEmail").value.trim(),jobId:$("candidateJob").value.trim(),startedAt:new Date(endAt-DURATION_SECONDS*1000).toISOString(),submittedAt:new Date().toISOString(),durationSeconds:Math.min(DURATION_SECONDS,Math.max(0,Math.round((Date.now()-(endAt-DURATION_SECONDS*1000))/1000))),submissionReason:submitReason,tabSwitchCount:blurCount,score:result.score,maxScore:result.maxScore,answers:JSON.stringify(result.mcq),scenario1:result.scenario1,scenario2:result.scenario2,scenario3:result.scenario3,userAgent:navigator.userAgent,submissionType:submitReason==="Candidate submitted"?"manual":"automatic",technicalUnanswered:result.unanswered,programmingScore:result.programming.score,programmingMaxScore:result.programming.maxScore,programmingUnanswered:result.programming.unanswered,programmingAnswers:JSON.stringify(result.programming.mcq),pseudocode1:result.pseudocode1,pseudocode2:result.pseudocode2,totalScore:result.score+result.programming.score,totalMaxScore:result.maxScore+result.programming.maxScore};
+ const payload={candidateName:$("candidateName").value.trim(),candidateEmail:$("candidateEmail").value.trim(),jobId:$("candidateJob").value.trim(),startedAt:new Date(endAt-DURATION_SECONDS*1000).toISOString(),submittedAt:new Date().toISOString(),durationSeconds:Math.min(DURATION_SECONDS,Math.max(0,Math.round((Date.now()-(endAt-DURATION_SECONDS*1000))/1000))),submissionReason:submitReason,tabSwitchCount:blurCount,score:result.score,maxScore:result.maxScore,answers:JSON.stringify(result.mcq),scenario1:result.scenario1,scenario2:result.scenario2,scenario3:result.scenario3,userAgent:navigator.userAgent,submissionType:submitReason==="Candidate submitted"?"manual":"automatic",technicalUnanswered:result.unanswered,programmingScore:result.programming.score,programmingMaxScore:result.programming.maxScore,programmingUnanswered:result.programming.unanswered,programmingAnswers:JSON.stringify(result.programming.mcq),pseudocode1:result.pseudocode1,pseudocode2:result.pseudocode2,technicalIncorrect:result.incorrect,programmingIncorrect:result.programming.incorrect,totalScore:round2(result.score+result.programming.score),totalMaxScore:result.maxScore+result.programming.maxScore};
  $("test").classList.add("hidden");$("done").classList.remove("hidden");
  $("doneTitle").textContent=reason==="Tab/window switch detected"?"Assessment auto-submitted":"Assessment submitted";
- $("doneMessage").textContent=`Technical score: ${result.score}/${result.maxScore}. Programming score: ${result.programming.score}/${result.programming.maxScore}.`;
+ $("doneMessage").textContent=`Technical score: ${result.score}/${result.maxScore}. Programming score: ${result.programming.score}/${result.programming.maxScore}. Total: ${payload.totalScore}/${payload.totalMaxScore}.`;
  if(!APPS_SCRIPT_URL.startsWith("https://script.google.com/")){
    $("doneMessage").textContent += " Results are not yet connected to the results spreadsheet. The site administrator must configure the Google Apps Script URL.";
    return;
@@ -197,8 +207,9 @@ async function submitAssessment(reason){
 $("startBtn").addEventListener("click",start);
 $("nextBtn").addEventListener("click",startProgramming);
 $("submitBtn").addEventListener("click",finalSubmit);
+$("backBtn").addEventListener("click",backToTechnical);
 $("durationLabel").textContent=DURATION_MINUTES;
-document.addEventListener("visibilitychange",()=>{if(started&&!submitted&&document.visibilityState==="hidden")submitAssessment("Tab/window switch detected");});
+document.addEventListener("visibilitychange",()=>{if(started&&!submitted&&document.visibilityState==="hidden"){blurCount++;submitAssessment("Tab/window switch detected");}});
 window.addEventListener("blur",()=>{if(started&&!submitted){blurCount++;submitAssessment("Tab/window switch detected");}});
 window.addEventListener("beforeunload",e=>{if(started&&!submitted){e.preventDefault();e.returnValue="Your assessment is still in progress.";return e.returnValue;}});
 </script>
