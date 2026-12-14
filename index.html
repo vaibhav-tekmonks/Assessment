@@ -21,6 +21,7 @@ button{border:0;border-radius:11px;padding:13px 18px;background:var(--blue);colo
 .actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}.small{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.result{text-align:center;padding:24px}.result .big{font-size:38px;font-weight:850;color:var(--navy)}footer{text-align:center;color:#738196;font-size:12px;padding:18px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:18px}.wrap{margin-top:16px}header{padding:14px 16px}}
 #test .topline{position:sticky;top:0;background:#fff;z-index:2;padding:8px 0}#programmingQuestions .qtitle,.problem{white-space:pre-wrap}.error{color:var(--danger);font-weight:650;font-size:13px;margin-top:10px}
+#assessmentForm .clear{background:none;border:0;box-shadow:none;color:#667085;font-size:12px;padding:6px 0 0;min-height:0;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -32,7 +33,7 @@ button{border:0;border-radius:11px;padding:13px 18px;background:var(--blue);colo
 <section id="intro" class="panel">
   <h1>Software Developer Assessment</h1>
   <p class="lead">For freshers and SDE intern candidates with foundational knowledge of programming, problem-solving, backend development, and basic networking concepts.</p>
-  <div class="pills"><span class="pill"><span id="durationLabel"></span>-minute timed test</span><span class="pill">30 multiple-choice questions</span><span class="pill">5 written answers</span><span class="pill">Automatic submission</span></div>
+  <div class="pills"><span class="pill"><span id="durationLabel"></span>-minute timed test</span><span class="pill">60 multiple-choice questions</span><span class="pill">Automatic submission</span></div>
   <div class="notice"><strong>Assessment rules:</strong> Your timer starts when you select Start Assessment. Switching to another browser tab or minimising the assessment window will trigger automatic submission. Do not refresh or close the page. This browser-based measure discourages switching but cannot prevent use of a second device or all forms of outside assistance.</div>
   <div class="grid">
     <div class="field"><label for="candidateName">Full name *</label><input id="candidateName" autocomplete="name" required maxlength="120" placeholder="Enter your full name"></div>
@@ -46,23 +47,10 @@ button{border:0;border-radius:11px;padding:13px 18px;background:var(--blue);colo
 <section id="test" class="panel hidden">
   <div class="topline"><div><h2 id="sectionTitle">Technical Assessment</h2><div id="candidateLabel" class="small"></div></div><div class="timer" id="timer">30:00</div></div>
   <div class="progress"><div class="bar" id="progressBar"></div></div>
-  <div class="small">Multiple-choice questions are optional. Unanswered questions receive zero points. Switching tabs or hiding this page submits the assessment automatically.</div>
+  <div class="small">Multiple-choice questions are optional. Each wrong answer deducts 0.25 marks. Unanswered questions receive zero points. Switching tabs or hiding this page submits the assessment automatically.</div>
   <form id="assessmentForm"><div id="technicalStep"><div id="questions"></div>
-    <div class="field"><label for="scenario1">Scenario 1: Debugging (written answer)</label><div class="small">A login form shows “Invalid password” even though the password is correct. What would you check, in order?</div><textarea id="scenario1" maxlength="2500" placeholder="Write your approach..."></textarea></div>
-    <div class="field"><label for="scenario2">Scenario 2: Web basics (written answer)</label><div class="small">What happens after you type a website address into a browser and press Enter?</div><textarea id="scenario2" maxlength="2500" placeholder="Write your approach..."></textarea></div>
-    <div class="field"><label for="scenario3">Scenario 3: Database design (written answer)</label><div class="small">Which tables and columns would you create for students enrolling in courses?</div><textarea id="scenario3" maxlength="2500" placeholder="Write your approach..."></textarea></div>
     <div class="actions"><span class="small" id="answeredCount">0 answered</span><button type="button" id="nextBtn">Start Programming Assessment →</button></div></div>
 <div id="programmingStep" class="hidden"><div id="programmingQuestions"></div>
-<div class="field q"><label for="pseudo1">Problem 1: First non-repeating character *</label><div class="small problem">Given the string "programming", find the first character that appears exactly once. Expected output: p
-1. Explain your approach.
-2. Write pseudocode.
-3. Explain the time complexity.
-4. What happens if every character repeats?</div><textarea id="pseudo1" rows="12" maxlength="4000" spellcheck="false" placeholder="Pseudocode or plain language..."></textarea></div>
-<div class="field q"><label for="pseudo2">Problem 2: Merge overlapping intervals *</label><div class="small problem">Given [[1,3], [2,6], [8,10], [9,12]], merge all overlapping intervals. Expected output: [[1,6], [8,12]]
-1. How do you identify overlapping intervals?
-2. Write pseudocode.
-3. Explain the time complexity.
-4. What happens if the intervals are already sorted?</div><textarea id="pseudo2" rows="12" maxlength="4000" spellcheck="false" placeholder="Pseudocode or plain language..."></textarea></div>
 <div class="actions"><button type="button" class="secondary" id="backBtn">Back to Technical</button><span class="small" id="programmingCount"></span><button type="button" class="danger" id="submitBtn">Submit Assessment</button></div></div>
 <div id="formError" class="error" role="alert"></div>
   </form>
@@ -75,44 +63,74 @@ button{border:0;border-radius:11px;padding:13px 18px;background:var(--blue);colo
 </main>
 <footer>Tekmonks • Recruitment Assessment • Please do not share assessment questions.</footer>
 <script>
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLooCXnUV9VZRbMCgnckS-Hi_0QjzGcgEbiDc2x8_yWMoTGDv2lKlJ6M6glnibgqyQ/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgRHP_25quC6-7CZYoX1bkuRZLEKp8nwdOQPkjIZgC79G_urxGV73C3FSJn5sucjI6/exec";
 const DURATION_MINUTES = 30// overall limit for both sections
 const DURATION_SECONDS = DURATION_MINUTES * 60;
 const questions = [ // options are shuffled on screen
-{"topic": "OOP", "q": "What does encapsulation mean?", "o": ["Bundling data with methods and restricting direct access", "Creating many copies of a class", "Running methods in parallel", "Converting code to machine language"], "a": 0},
-{"topic": "OOP", "q": "A Dog class reuses behaviour from an Animal class. What is this called?", "o": ["Inheritance", "Compilation", "Recursion", "Serialization"], "a": 0},
-{"topic": "OOP", "q": "What is the difference between a class and an object?", "o": ["A class is a blueprint; an object is an instance of it", "An object is a blueprint; a class is an instance of it", "They are always identical", "A class can only hold numbers"], "a": 0},
-{"topic": "SQL", "q": "Which clause filters rows before grouping?", "o": ["WHERE", "ORDER BY", "HAVING", "SELECT"], "a": 0},
-{"topic": "SQL", "q": "What does a primary key do?", "o": ["Uniquely identifies each row", "Encrypts the table", "Sorts every query result", "Allows duplicate IDs"], "a": 0},
-{"topic": "SQL", "q": "Which JOIN keeps every row from the left table?", "o": ["LEFT JOIN", "INNER JOIN", "CROSS JOIN", "RIGHT JOIN"], "a": 0},
-{"topic": "HTTP", "q": "Which status code means the requested resource was not found?", "o": ["404", "200", "301", "500"], "a": 0},
-{"topic": "HTTP", "q": "Which method is normally used to retrieve data without changing it?", "o": ["GET", "POST", "DELETE", "PATCH"], "a": 0},
-{"topic": "Backend", "q": "Why validate input on the server as well as in the browser?", "o": ["Browser checks can be bypassed", "It makes the network faster", "It replaces authentication", "Browsers cannot validate input"], "a": 0},
-{"topic": "Backend", "q": "How should user passwords be stored?", "o": ["As salted hashes using a password-hashing algorithm", "As plain text", "As Base64 text", "In a browser cookie"], "a": 0},
-{"topic": "Networking", "q": "What does DNS mainly do?", "o": ["Translates domain names into IP addresses", "Encrypts web pages", "Assigns CPU time", "Compresses files"], "a": 0},
-{"topic": "Networking", "q": "What does HTTPS add to HTTP?", "o": ["TLS encryption and server authentication", "A faster processor", "Automatic database backups", "Unlimited bandwidth"], "a": 0},
-{"topic": "Git", "q": "What does git commit do?", "o": ["Records staged changes in the local repository", "Uploads changes to the remote server", "Downloads a new repository", "Deletes the branch"], "a": 0},
-{"topic": "Git", "q": "When does a merge conflict commonly occur?", "o": ["Two branches change the same lines differently", "A repository has two files", "A commit has a message", "A branch is newly created"], "a": 0},
-{"topic": "Linux", "q": "Which command lists the files in a directory?", "o": ["ls", "cd", "pwd", "mkdir"], "a": 0}
+{"topic": "Technical", "q": "A host has IP address 192.168.10.77/26. Which is its network address?", "o": ["192.168.10.0", "192.168.10.64", "192.168.10.77", "192.168.10.128"], "a": 1},
+{"topic": "Technical", "q": "A company needs at least 50 usable IPv4 host addresses in one subnet. What is the smallest suitable prefix?", "o": ["/27", "/26", "/28", "/29"], "a": 1},
+{"topic": "Technical", "q": "A machine with address 10.1.4.20/24 sends a packet to 10.1.5.30. What will it normally do first to deliver the packet outside its local subnet?", "o": ["ARP for 10.1.5.30", "ARP for its configured default gateway", "Broadcast the packet to every subnet", "Send the packet to its DNS server"], "a": 1},
+{"topic": "Technical", "q": "A router has these routes:\n- 10.0.0.0/8 via Router A\n- 10.2.0.0/16 via Router B\n- 10.2.3.0/24 via Router C\nA packet is destined for 10.2.3.45. Which route is selected?", "o": ["10.0.0.0/8", "10.2.0.0/16", "10.2.3.0/24", "The route with the lowest next-hop IP"], "a": 2},
+{"topic": "Technical", "q": "Two devices are configured as 172.16.8.10/24 and 172.16.9.10/24 and are connected to the same Layer-2 switch. No router or Layer-3 switch is configured. What is the most accurate result when one tries to communicate directly with the other?", "o": ["Communication succeeds because both use private IP addresses", "Communication succeeds because they share a switch", "They consider each other off-subnet and cannot reach each other without Layer-3 routing", "The switch automatically changes one subnet mask"], "a": 2},
+{"topic": "Technical", "q": "A /27 IPv4 subnet contains how many usable host addresses under conventional subnetting?", "o": ["16", "30", "32", "64"], "a": 1},
+{"topic": "Technical", "q": "A client sends an ARP request for the MAC address corresponding to its default gateway. Which device normally receives and answers this request?", "o": ["The DNS server", "The default gateway interface on the local broadcast domain", "Every router on the internet", "The destination web server"], "a": 1},
+{"topic": "Technical", "q": "A laptop has a valid IP address and can ping 8.8.8.8, but cannot open example.com. Which is the most likely area to investigate first?", "o": ["DNS resolution", "Ethernet cable speed", "Default gateway routing", "TCP window scaling"], "a": 0},
+{"topic": "Technical", "q": "A TCP client sends data, but the receiver's application is temporarily slow. Which TCP mechanism helps prevent the sender from overwhelming the receiver's buffer?", "o": ["DNS caching", "Receiver-advertised flow control window", "ARP inspection", "IP fragmentation"], "a": 1},
+{"topic": "Technical", "q": "A service sends small, time-sensitive telemetry updates. Occasional packet loss is acceptable, but retransmission delay is undesirable. Which transport protocol is usually the better fit?", "o": ["TCP", "UDP", "ARP", "ICMP"], "a": 1},
+{"topic": "Technical", "q": "A TCP connection is identified by which combination at the transport layer?", "o": ["Source IP and destination IP only", "Source MAC and destination MAC only", "Source IP, source port, destination IP and destination port", "DNS name and HTTP method"], "a": 2},
+{"topic": "Technical", "q": "A web server receives a request with a valid path but an unsupported HTTP method for that resource. Which status code is most appropriate?", "o": ["401", "403", "405", "502"], "a": 2},
+{"topic": "Technical", "q": "An API endpoint creates a payment. A client times out and retries the same request. Which design most directly prevents the same logical payment from being created twice?", "o": ["Use a longer HTTP timeout", "Use an idempotency key and persist its result atomically with the operation", "Disable all client retries", "Return HTTP 200 before processing starts"], "a": 1},
+{"topic": "Technical", "q": "A reverse proxy returns 502 Bad Gateway while the application server is expected to be running. Which investigation is the most useful first step?", "o": ["Check whether the browser has JavaScript enabled", "Check proxy-to-upstream connectivity, upstream port and application health", "Clear the client's DNS cache only", "Increase the database table's row count"], "a": 1},
+{"topic": "Technical", "q": "A DNS record has a TTL of 3600 seconds. A resolver cached it immediately before the record was changed. What is the likely implication?", "o": ["The resolver must see the new value immediately", "The resolver may continue using the cached value until its TTL expires", "TTL controls TCP connection lifetime", "TTL prevents DNS responses from being cached"], "a": 1},
+{"topic": "Technical", "q": "A Linux process is listening on TCP port 8080, but remote clients cannot connect. The process works using localhost:8080. Which cause is plausible?", "o": ["The process is bound only to 127.0.0.1", "The process has too many source files", "The system has no loopback interface", "The DNS record has a low TTL"], "a": 0},
+{"topic": "Technical", "q": "A Linux file has permissions -rwxr-x---. Which statement is correct?", "o": ["Owner can read, write and execute; group can read and execute; others have no permissions", "Owner can only read; group can write; others can execute", "Everyone can read and execute", "Owner can read and write; group has no permissions"], "a": 0},
+{"topic": "Technical", "q": "A service must survive a process crash and start again automatically. Which systemd service setting is most directly relevant?", "o": ["Restart=always", "User=nobody", "Type=oneshot", "WantedBy=multi-user.target"], "a": 0},
+{"topic": "Technical", "q": "A database table Orders has 10 million rows. A query frequently filters by customer_id and returns a small subset. What is generally the most relevant optimization to evaluate?", "o": ["Add an appropriate index on customer_id and inspect the query plan", "Convert every column to TEXT", "Remove the primary key", "Add ORDER BY to every query"], "a": 0},
+{"topic": "Technical", "q": "A table contains customer_id and order_id. A report needs customers even when they have no orders. Which join is appropriate when Customers is the left table?", "o": ["INNER JOIN", "LEFT JOIN", "CROSS JOIN", "SELF JOIN"], "a": 1},
+{"topic": "Technical", "q": "A transaction transfers money from Account A to Account B. The debit succeeds, but the credit fails. Which database property ensures the transaction can be rolled back as one unit?", "o": ["Atomicity", "Availability", "Denormalization", "Sharding"], "a": 0},
+{"topic": "Technical", "q": "A query uses:\nSELECT department_id, COUNT(*)\nFROM Employees\nWHERE salary > 50000\nGROUP BY department_id\nHAVING COUNT(*) > 5;\nWhich condition is applied after groups are formed?", "o": ["salary > 50000", "COUNT(*) > 5", "department_id is not null", "SELECT projection"], "a": 1},
+{"topic": "Technical", "q": "Two concurrent transactions read the same inventory value of 5. Each tries to decrement it by 4. Without suitable isolation or atomic updates, what risk exists?", "o": ["Lost update / overselling due to concurrent read-modify-write", "DNS cache poisoning", "TCP retransmission", "Automatic schema migration"], "a": 0},
+{"topic": "Technical", "q": "A developer accidentally commits a password to a Git repository and then deletes it in a later commit. What is the safest response?", "o": ["Do nothing because the latest file no longer contains it", "Rotate/revoke the exposed secret and review repository history and access", "Rename the branch", "Run git pull"], "a": 1},
+{"topic": "Technical", "q": "In Git, what does `git reset --soft HEAD~1` do?", "o": ["Removes the last commit while keeping its changes staged", "Removes the last commit and discards all changes", "Deletes the remote repository", "Creates a new branch from the last commit"], "a": 0},
+{"topic": "Technical", "q": "A backend stores session IDs in cookies. Which cookie attributes help reduce common browser-side session risks?", "o": ["HttpOnly, Secure and an appropriate SameSite value", "Public, Debug and Cache-Control", "Max-Age=0 for every active session", "Domain=* and SameSite=None without Secure"], "a": 0},
+{"topic": "Technical", "q": "A server stores passwords using plain SHA-256 hashes with no salt. What is the best improvement?", "o": ["Encode the hashes using Base64", "Use a dedicated password-hashing function such as Argon2id, scrypt or bcrypt with unique salts", "Encrypt the database connection only", "Add the username to the end of the hash"], "a": 1},
+{"topic": "Technical", "q": "A host sends a 1500-byte IPv4 packet over a path whose MTU is 1400 bytes. Assuming the packet cannot be sent as-is, what may happen?", "o": ["The packet may be fragmented, or delivery may fail if fragmentation is prohibited", "The router changes the source IP address automatically", "TCP converts the packet to an ARP frame", "The packet is always silently enlarged"], "a": 0},
+{"topic": "Technical", "q": "A subnet is 192.168.20.0/27. Which address is a valid host address in this subnet?", "o": ["192.168.20.0", "192.168.20.31", "192.168.20.18", "192.168.20.32"], "a": 2},
+{"topic": "Technical", "q": "A service has an average request rate of 40 requests/second and an average time in the system of 0.5 seconds. Using Little's Law, what is the average number of requests in the system?", "o": ["20", "40", "80", "0.0125"], "a": 0}
 ];
 const programmingQuestions = [
-{topic:"Logical thinking",q:"An array contains numbers from 1 to 10, but one number is missing:\n[1, 2, 3, 4, 6, 7, 8, 9, 10]\nWhat is the most efficient way to find it?",o:["Sort the array and compare every element.", "Calculate the expected sum from 1 to 10 and subtract the actual sum.", "Compare every number with every other number.", "Search for each number using a separate loop."],a:1},
-{topic:"Arrays",q:"You have an array of 1 million integers and need to know whether any duplicate exists. Which approach is generally more efficient?",o:["Compare every element with every other element.", "Sort the array and check adjacent elements.", "Use a hash set to track previously encountered elements.", "Compare only the first and last elements."],a:2},
-{topic:"Strings",q:"You need to reverse a string without a built-in reverse function. Which approach is logically correct?",o:["Start from the last character and append characters to a new string.", "Start from the first character and append characters in the same order.", "Remove the first character repeatedly without storing it.", "Sort the characters alphabetically."],a:0},
-{topic:"Data structures",q:"Browser back-navigation must return to the most recently visited page first. Which data structure is most suitable?",o:["Queue", "Stack", "Hash Map", "Tree"],a:1},
-{topic:"Data structures",q:"A system should process tasks in the order they arrive. Which data structure is most appropriate?",o:["Stack", "Queue", "Graph", "Binary Search Tree"],a:1},
-{topic:"Data structures",q:"You need to store employee IDs and quickly check whether an ID exists. Which is generally the best choice?",o:["Array with linear search", "Stack", "Hash Set", "Queue"],a:2},
-{topic:"Time complexity",q:"An algorithm checks every element of an array of n elements exactly once. What is its time complexity?",o:["O(1)", "O(log n)", "O(n)", "O(n²)"],a:2},
-{topic:"Time complexity",q:"for i from 1 to n:\n    for j from 1 to n:\n        perform one operation\n\nHow many times is the operation performed?",o:["n", "2n", "n²", "log n"],a:2},
-{topic:"Algorithms",q:"You need to find a number in a sorted array of one million numbers. Which algorithm is generally best?",o:["Linear Search", "Binary Search", "Bubble Sort", "Selection Sort"],a:1},
-{topic:"Debugging",q:"i = 1\nwhile i <= 5:\n    print(i)\n\nWhat is the problem?",o:["The loop condition is incorrect.", "The variable i is never incremented.", "The print statement should be outside the loop.", "The loop should start at zero."],a:1},
-{topic:"Edge cases",q:"A function returns the largest number in an array. Which input should definitely be considered while testing it?",o:["An array containing only positive numbers.", "An array containing positive and negative numbers.", "An empty array.", "All of the above."],a:3},
-{topic:"Debugging",q:"if number / 2 == 0:\n    return \"Even\"\nelse:\n    return \"Odd\"\n\nWhat is wrong with the logic?",o:["It should check whether the remainder after division by 2 is zero.", "It should divide the number by 3.", "It should check whether the number is positive.", "There is no error."],a:0},
-{topic:"Real-world decisions",q:"A client retries after a timeout, so a payment system receives the same transaction twice. How should it prevent a double payment?",o:["Process both requests independently.", "Use a unique transaction identifier and check whether it was already processed.", "Reject all requests that arrive within one second.", "Restart the payment service."],a:1},
-{topic:"Real-world decisions",q:"You must process a 10 GB file of records with limited memory. Which approach is generally better?",o:["Load the entire file into memory.", "Process the file in smaller chunks or streams.", "Duplicate the file in memory before processing.", "Increase the number of loops."],a:1},
-{topic:"Problem solving",q:"Task C depends on A. Task B depends on A. Task D depends on both B and C. Which task must be completed first?",o:["Task D", "Task B", "Task A", "Task C"],a:2}
+{"topic": "Programming", "q": "Consider:\ncount = 0\nfor i = 1 to n:\n    j = 1\n    while j < n:\n        count = count + 1\n        j = j * 2\nWhat is the time complexity?", "o": ["O(n)", "O(log n)", "O(n log n)", "O(n^2)"], "a": 2},
+{"topic": "Programming", "q": "A sorted array contains 1,000,000 elements. In the worst case, approximately how many comparisons does binary search need (rounded up)?", "o": ["20", "1,000", "10,000", "1,000,000"], "a": 0},
+{"topic": "Programming", "q": "An algorithm performs 3n^2 + 10n + 7 operations. What is its asymptotic time complexity?", "o": ["O(n)", "O(n log n)", "O(n^2)", "O(2^n)"], "a": 2},
+{"topic": "Programming", "q": "Given the array [4, 1, 3, 2], one complete left-to-right pass of bubble sort (ascending order) produces which array?", "o": ["[1, 3, 2, 4]", "[1, 2, 3, 4]", "[4, 1, 2, 3]", "[3, 1, 2, 4]"], "a": 0},
+{"topic": "Programming", "q": "A stack starts empty. Perform: PUSH(4), PUSH(7), POP(), PUSH(9), PUSH(2), POP(). What value is on top?", "o": ["4", "7", "9", "2"], "a": 2},
+{"topic": "Programming", "q": "A queue starts empty. Perform: ENQUEUE(3), ENQUEUE(5), DEQUEUE(), ENQUEUE(8), ENQUEUE(9), DEQUEUE(). Which value is at the front?", "o": ["3", "5", "8", "9"], "a": 2},
+{"topic": "Programming", "q": "You need to find whether a pair of values in an unsorted array sums to a target. Which approach provides expected O(n) time with O(n) extra space?", "o": ["Compare every pair", "Sort and use two pointers only, without accounting for sorting", "Scan once while storing previously seen values in a hash set", "Use binary search on the original unsorted array"], "a": 2},
+{"topic": "Programming", "q": "An array contains n integers. You need to return the first value that occurs exactly once, preserving original order. Which approach is most suitable for expected O(n) time?", "o": ["Sort the array and return its first element", "Count frequencies in a hash map, then scan the original array", "Compare every pair and stop at the first unequal pair", "Use a stack and reverse the array"], "a": 1},
+{"topic": "Programming", "q": "What is the output?\nx = 2\nfor i = 1 to 4:\n    x = x * i\nprint(x)", "o": ["12", "24", "48", "120"], "a": 2},
+{"topic": "Programming", "q": "What is the output?\nfunction f(n):\n    if n <= 1:\n        return 1\n    return n + f(n - 2)\nprint(f(6))", "o": ["9", "10", "12", "13"], "a": 3},
+{"topic": "Programming", "q": "A recursive function makes two calls on input n-1 and performs constant work:\nT(n) = 2T(n-1) + O(1), with T(0)=O(1).\nWhat is its time complexity?", "o": ["O(log n)", "O(n)", "O(n^2)", "O(2^n)"], "a": 3},
+{"topic": "Programming", "q": "A binary search tree is built by inserting 8, 3, 10, 1, 6, 14, 4 in that order. What is the in-order traversal?", "o": ["8, 3, 1, 6, 4, 10, 14", "1, 3, 4, 6, 8, 10, 14", "14, 10, 8, 6, 4, 3, 1", "1, 4, 6, 3, 14, 10, 8"], "a": 1},
+{"topic": "Programming", "q": "A graph has vertices A, B, C, D and edges A-B, A-C, B-D, C-D. Starting BFS at A and visiting neighbors alphabetically, what is the traversal?", "o": ["A, B, C, D", "A, D, B, C", "A, C, D, B", "A, B, D, C"], "a": 0},
+{"topic": "Programming", "q": "You are given a directed graph representing task dependencies. Which algorithm can detect whether the graph contains a cycle?", "o": ["Binary search", "DFS using a recursion-stack/three-color state", "Merge sort", "Prefix-sum calculation"], "a": 1},
+{"topic": "Programming", "q": "An array has 9 elements. You need the median. Which statement is correct?", "o": ["The median is always the element at index 4 before sorting", "Sort the array; the median is the fifth element in 1-based order", "The median is the average of the minimum and maximum", "The median is always the most frequent element"], "a": 1},
+{"topic": "Programming", "q": "An array of n elements is sorted, then one element is inserted at the beginning using a contiguous array representation. What is the worst-case time complexity of shifting elements?", "o": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "a": 2},
+{"topic": "Programming", "q": "A function receives a list and must remove duplicates while preserving the first occurrence order. Which strategy is appropriate?", "o": ["Sort the list, then remove adjacent duplicates", "Scan left to right using a set for membership and append unseen values to output", "Reverse the list twice", "Use a max-heap"], "a": 1},
+{"topic": "Programming", "q": "What is the output?\na = [2, 4, 6]\nfor i = 0 to length(a)-1:\n    a[i] = a[i] + i\nprint(a[1] + a[2])", "o": ["11", "13", "14", "15"], "a": 1},
+{"topic": "Programming", "q": "A two-dimensional matrix has 5 rows and 8 columns. Using zero-based indexing, what is the maximum valid row and column index pair?", "o": ["(5, 8)", "(4, 7)", "(4, 8)", "(5, 7)"], "a": 1},
+{"topic": "Programming", "q": "A function checks whether a string is a palindrome. Which test set gives the strongest basic edge-case coverage?", "o": ["Only \"level\"", "One odd-length palindrome and one even-length palindrome", "Empty string, one-character string, even/odd palindromes, and non-palindromes", "Only strings containing lowercase letters"], "a": 2},
+{"topic": "Programming", "q": "You must merge two already sorted arrays of lengths n and m into one sorted array. What is the optimal time complexity?", "o": ["O(log(n+m))", "O(nm)", "O(n+m)", "O((n+m)^2)"], "a": 2},
+{"topic": "Programming", "q": "An algorithm sorts an array by repeatedly selecting the minimum remaining element and swapping it into the next position. Which algorithm is this, and what is its typical time complexity?", "o": ["Selection sort, O(n^2)", "Merge sort, O(n log n)", "Insertion sort, O(log n)", "Heap sort, O(n)"], "a": 0},
+{"topic": "Programming", "q": "A hash table has many collisions because its load factor is high. Which action generally helps reduce the average collision pressure?", "o": ["Increase table capacity and rehash entries", "Store every key in the same bucket", "Replace the hash function with a constant function", "Stop checking equality after a collision"], "a": 0},
+{"topic": "Programming", "q": "A file contains 50 GB of records, but the machine has only 2 GB of available memory. Which design is most appropriate for processing all records?", "o": ["Read the entire file into one in-memory array", "Process records incrementally in bounded-size chunks or a stream", "Make five in-memory copies of the file", "Increase recursion depth"], "a": 1},
+{"topic": "Programming", "q": "A payment request may be delivered more than once because of network retries. Which property should the operation be designed to have?", "o": ["Idempotency: repeated requests with the same operation key have one logical effect", "Randomness: every retry creates a new transaction", "Recursion: each retry calls itself", "Sorting: transactions are ordered alphabetically"], "a": 0},
+{"topic": "Programming", "q": "A cache uses Least Recently Used (LRU) eviction. Which combination can support O(1) average lookup, update and eviction?", "o": ["Unsorted array only", "Hash map plus doubly linked list", "Queue plus binary search", "Stack plus recursion"], "a": 1},
+{"topic": "Programming", "q": "What is the output?\nx = 1\nfor i = 1 to 5:\n    if i is even:\n        x = x + i\n    else:\n        x = x * 2\nprint(x)", "o": ["16", "20", "24", "28"], "a": 2},
+{"topic": "Programming", "q": "A function uses two nested loops:\nfor i = 0 to n-1:\n    for j = i+1 to n-1:\n        perform constant work\nHow many times is the inner operation executed?", "o": ["n", "n(n-1)/2", "n^2", "2n"], "a": 1},
+{"topic": "Programming", "q": "A sorted array is rotated at an unknown pivot, for example [13, 18, 2, 5, 8, 10]. Which approach can find a target in O(log n) time under the usual distinct-element assumption?", "o": ["Linear scan only", "Modified binary search that identifies the sorted half at each step", "Bubble sort before every search", "Compare only the first and last elements"], "a": 1},
+{"topic": "Programming", "q": "A task scheduler has jobs with different processing times and all jobs arrive at time zero. If the goal is to minimize the average waiting time on a single processor, which order is optimal when there are no priorities or deadlines?", "o": ["Longest processing time first", "Shortest processing time first", "Random order", "Reverse alphabetical order of job names"], "a": 1}
 ];
-const NEGATIVE_MARK = 0; // deducted per wrong MCQ; skipped are never penalised
+const NEGATIVE_MARK = 0.25; // deducted per wrong MCQ; skipped are never penalised
 const round2=n=>Math.round(n*100)/100;
 let skipConfirmed=false;
 function optionOrder(o){
@@ -125,21 +143,22 @@ let started=false, submitted=false, endAt=0, tickHandle=null, blurCount=0, submi
 const $=id=>document.getElementById(id);
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderList(id,list,prefix){
-  $(id).innerHTML=list.map((q,i)=>`<div class="q"><div class="qnum">Question ${i+1} • ${q.topic}</div><div class="qtitle">${escapeHtml(q.q)}</div>${optionOrder(q.o).map(j=>`<label class="opt"><input type="radio" name="${prefix}${i}" value="${j}"><span>${escapeHtml(q.o[j])}</span></label>`).join("")}</div>`).join("");
+  $(id).innerHTML=list.map((q,i)=>`<div class="q"><div class="qnum">Question ${i+1} • ${q.topic}</div><div class="qtitle">${escapeHtml(q.q)}</div>${optionOrder(q.o).map(j=>`<label class="opt"><input type="radio" name="${prefix}${i}" value="${j}"><span>${escapeHtml(q.o[j])}</span></label>`).join("")}<button type="button" class="clear" data-name="${prefix}${i}">Clear answer</button></div>`).join("");
 }
 function renderQuestions(){
   renderList("questions",questions,"q");renderList("programmingQuestions",programmingQuestions,"p");
   $("assessmentForm").addEventListener("input",updateProgress);
+  $("assessmentForm").addEventListener("click",e=>{const n=e.target.dataset&&e.target.dataset.name;if(n){document.querySelectorAll(`input[name="${n}"]`).forEach(r=>r.checked=false);updateProgress();}});
   $("assessmentForm").addEventListener("change",updateProgress);
   updateProgress();
 }
 const countChecked=(list,prefix)=>list.filter((_,i)=>document.querySelector(`input[name="${prefix}${i}"]:checked`)).length;
 const onProgramming=()=>!$("programmingStep").classList.contains("hidden");
 function updateProgress(){
- const tech=countChecked(questions,"q"), prog=countChecked(programmingQuestions,"p"), written=["pseudo1","pseudo2"].filter(id=>$(id).value.trim()).length;
+ const tech=countChecked(questions,"q"), prog=countChecked(programmingQuestions,"p");
  $("answeredCount").textContent=`${tech} of ${questions.length} multiple-choice questions answered`;
- $("programmingCount").textContent=`${prog} of ${programmingQuestions.length} multiple-choice and ${written} of 2 pseudocode answered`;
- $("progressBar").style.width=`${(onProgramming()?(prog+written)/(programmingQuestions.length+2):tech/questions.length)*100}%`;
+ $("programmingCount").textContent=`${prog} of ${programmingQuestions.length} questions answered`;
+ $("progressBar").style.width=`${(onProgramming()?prog/programmingQuestions.length:tech/questions.length)*100}%`;
  $("formError").textContent="";skipConfirmed=false;
 }
 function startProgramming(){
@@ -155,8 +174,6 @@ function backToTechnical(){
 }
 function finalSubmit(){
  if(!onProgramming())return;
- const empty=["pseudo1","pseudo2"].find(id=>!$(id).value.trim());
- if(empty){$("formError").textContent="Both pseudocode problems need an answer.";$(empty).focus();return;}
  const skipped=questions.length+programmingQuestions.length-countChecked(questions,"q")-countChecked(programmingQuestions,"p");
  if(skipped&&!skipConfirmed){skipConfirmed=true;$("formError").textContent=`You skipped ${skipped} multiple-choice questions. Select Submit Assessment again to confirm.`;return;}
  submitAssessment("Candidate submitted");
@@ -182,14 +199,13 @@ function gradeList(list,prefix){
  return {mcq,score:round2(right-incorrect*NEGATIVE_MARK),unanswered,incorrect,maxScore:list.length};
 }
 function getAnswers(){
- const v=id=>$(id).value.trim();
- return {...gradeList(questions,"q"),programming:gradeList(programmingQuestions,"p"),scenario1:v("scenario1"),scenario2:v("scenario2"),scenario3:v("scenario3"),pseudocode1:v("pseudo1"),pseudocode2:v("pseudo2")};
+ return {...gradeList(questions,"q"),programming:gradeList(programmingQuestions,"p")};
 }
 async function submitAssessment(reason){
  if(submitted)return;submitted=true;submitReason=reason||"Candidate submitted";
  if(tickHandle)clearInterval(tickHandle);
  const result=getAnswers();
- const payload={candidateName:$("candidateName").value.trim(),candidateEmail:$("candidateEmail").value.trim(),jobId:$("candidateJob").value.trim(),startedAt:new Date(endAt-DURATION_SECONDS*1000).toISOString(),submittedAt:new Date().toISOString(),durationSeconds:Math.min(DURATION_SECONDS,Math.max(0,Math.round((Date.now()-(endAt-DURATION_SECONDS*1000))/1000))),submissionReason:submitReason,tabSwitchCount:blurCount,score:result.score,maxScore:result.maxScore,answers:JSON.stringify(result.mcq),scenario1:result.scenario1,scenario2:result.scenario2,scenario3:result.scenario3,userAgent:navigator.userAgent,submissionType:submitReason==="Candidate submitted"?"manual":"automatic",technicalUnanswered:result.unanswered,programmingScore:result.programming.score,programmingMaxScore:result.programming.maxScore,programmingUnanswered:result.programming.unanswered,programmingAnswers:JSON.stringify(result.programming.mcq),pseudocode1:result.pseudocode1,pseudocode2:result.pseudocode2,technicalIncorrect:result.incorrect,programmingIncorrect:result.programming.incorrect,totalScore:round2(result.score+result.programming.score),totalMaxScore:result.maxScore+result.programming.maxScore};
+ const payload={candidateName:$("candidateName").value.trim(),candidateEmail:$("candidateEmail").value.trim(),jobId:$("candidateJob").value.trim(),startedAt:new Date(endAt-DURATION_SECONDS*1000).toISOString(),submittedAt:new Date().toISOString(),durationSeconds:Math.min(DURATION_SECONDS,Math.max(0,Math.round((Date.now()-(endAt-DURATION_SECONDS*1000))/1000))),submissionReason:submitReason,tabSwitchCount:blurCount,score:result.score,maxScore:result.maxScore,answers:JSON.stringify(result.mcq),userAgent:navigator.userAgent,submissionType:submitReason==="Candidate submitted"?"manual":"automatic",technicalUnanswered:result.unanswered,programmingScore:result.programming.score,programmingMaxScore:result.programming.maxScore,programmingUnanswered:result.programming.unanswered,programmingAnswers:JSON.stringify(result.programming.mcq),technicalIncorrect:result.incorrect,programmingIncorrect:result.programming.incorrect,totalScore:round2(result.score+result.programming.score),totalMaxScore:result.maxScore+result.programming.maxScore};
  $("test").classList.add("hidden");$("done").classList.remove("hidden");
  $("doneTitle").textContent=reason==="Tab/window switch detected"?"Assessment auto-submitted":"Assessment submitted";
  $("doneMessage").textContent=`Technical score: ${result.score}/${result.maxScore}. Programming score: ${result.programming.score}/${result.programming.maxScore}. Total: ${payload.totalScore}/${payload.totalMaxScore}.`;
